@@ -1,0 +1,48 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  cache:
+    type: simple
+
+openai:
+  api:
+    key: test-api-key
+    base-url: https://api.openai.com/v1
+  model:
+    chat: gpt-3.5-turbo
+    embedding: text-embedding-ada-002
+    whisper: whisper-1
+
+jwt:
+  secret: test-secret-key-for-testing-only-256-bits-long
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+file:
+  upload:
+    dir: ./test-uploads
+
+rate-limit:
+  capacity: 100
+  refill-tokens: 100
+  refill-duration: 60
