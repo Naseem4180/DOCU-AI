@@ -39,21 +39,24 @@ export default function Layout() {
           ))}
         </nav>
 
-        <div className="sidebar-footer">
-          <div className="user-info">
-            <div className="user-avatar"><User size={16} /></div>
-            <div className="user-details">
-              <div className="user-name">{user?.username}</div>
-              <div className="user-email">{user?.email}</div>
-            </div>
-          </div>
-          <button className="btn btn-ghost btn-icon logout-btn" onClick={handleLogout} title="Logout">
-            <LogOut size={16} />
-          </button>
-        </div>
       </aside>
 
       <main className="main-content">
+        <header className="topbar">
+          <div />
+          <div className="topbar-user-group">
+            <div className="user-info topbar-info">
+              <div className="user-avatar"><User size={16} /></div>
+              <div className="user-details">
+                <div className="user-name">{user?.username}</div>
+                <div className="user-email">{user?.email}</div>
+              </div>
+            </div>
+            <button className="btn btn-ghost logout-btn" onClick={handleLogout}>
+              <LogOut size={16} /> Logout
+            </button>
+          </div>
+        </header>
         <Outlet />
       </main>
     </div>

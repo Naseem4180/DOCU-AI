@@ -2,13 +2,10 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Zap, Loader2 } from 'lucide-react';
 import { authApi } from '../api/client';
-import { useAuthStore } from '../store/authStore';
 import toast from 'react-hot-toast';
-import type { AuthResponse } from '../types';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
-  const { setAuth } = useAuthStore();
   const [form, setForm] = useState({ username: '', email: '', password: '', confirm: '' });
   const [loading, setLoading] = useState(false);
 
@@ -18,11 +15,9 @@ export default function RegisterPage() {
     if (form.password.length < 8) return toast.error('Password must be at least 8 characters');
     setLoading(true);
     try {
-      const res = await authApi.register({ username: form.username, email: form.email, password: form.password });
-      const data: AuthResponse = res.data.data;
-      setAuth(data.user, data.accessToken, data.refreshToken);
-      toast.success('Account created!');
-      navigate('/dashboard');
+      await authApi.register({ username: form.username, email: form.email, password: form.password });
+      toast.success('Account created! Please sign in with your credentials.');
+      navigate('/login');
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'Registration failed');
     } finally { setLoading(false); }
